@@ -1,6 +1,6 @@
 # Architecture and Implementation Details
 
-[Back to the README](../README.md)
+[Back to the README](README.md)
 
 ## Contents
 
