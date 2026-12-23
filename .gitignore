@@ -1,3 +1,12 @@
+﻿# Secrets — never commit
+.env
+backend/.env
+backend/alembic.ini.local
+*.pem
+*.key
+psswd
+
+# Python
 .venv/
 __pycache__/
 *.py[cod]
@@ -5,39 +14,26 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-.env
-backend/.env
-.venv/
-__pycache__/
-*.pyc
-
+# Node
 node_modules/
 dist/
 .vite/
 
+# Logs & temp
 *.log
 *.tmp
+*.db
 
-docker-compose.override.yml
-
+# Editor/IDE
 .idea/
 .vscode/*.code-workspace
 
-psswd
-*.eml
-*.msg
-emails.csv
-enron_eml_files/
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-.venv/
-__pycache__/
-node_modules/
-dist/
-*.log
-*.db
+# Local-only overrides
+docker-compose.override.yml
 
-checkpoint-*/
+# Generated bulk corpus (regenerate via convert_and_ingest_enron.py)
+enron_eml_files/
+emails.csv
+
+# Fine-tuned model weights (regenerate via train_behavioral_model.py)
+backend/app/models/custom_minilm_v1/
