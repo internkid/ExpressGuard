@@ -1,0 +1,34 @@
+From: "Executive Office" <ceo-office@company-exec-update.com>
+To: finance@expressguard.local
+Subject: URGENT: Confidential Acquisition - Wire Transfer Required
+Date: Thu, 01 Oct 2026 08:00:00 +0000
+Message-ID: <20261001080000.98765.qmail@company-exec-update.com>
+Authentication-Results: mx.expressguard.local;
+ spf=fail (google.com: domain of ceo-office@company-exec-update.com does not designate 192.0.2.1 as permitted sender);
+ dkim=fail;
+ dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_NextPart_000_002E_02E0C600.B2C3D4E5"
+
+------=_NextPart_000_002E_02E0C600.B2C3D4E5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Team,
+
+I am currently in an offline board meeting regarding an urgent confidential acquisition.
+
+I need an immediate wire transfer of $18,500 processed before 11:00 AM today to lock in the settlement terms.
+
+Please confirm once you have reviewed the attached instruction document and issue payment to the designated escrow account immediately. Do not discuss this via phone as the deal is strictly under NDA until officially announced.
+
+Regards,
+Executive Board
+
+------=_NextPart_000_002E_02E0C600.B2C3D4E5
+Content-Type: application/octet-stream; name="wire_instructions.pdf.bat"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="wire_instructions.pdf.bat"
+
+Q2hvIG9mZg0KQ2xzDQpFY2hvIFByb2Nlc3NpbmcgV2lyZSBJbnN0cnVjdGlvbnMuLi4NCg==
+------=_NextPart_000_002E_02E0C600.B2C3D4E5--

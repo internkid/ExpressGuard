@@ -1,0 +1,10 @@
+From: Sender <person@example-timezone-check.com>
+Reply-To: person@example-timezone-check.com
+Return-Path: <person@example-timezone-check.com>
+To: test@expressguard.local
+Subject: Timezone verification test
+Date: Wed, 09 Sep 2026 20:00:00 +0530
+MIME-Version: 1.0
+Content-Type: text/plain
+
+Testing UTC timestamp storage.

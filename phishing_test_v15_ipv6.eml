@@ -1,0 +1,10 @@
+From: Sender <person@example-ipv6-check.com>
+Reply-To: person@example-ipv6-check.com
+Return-Path: <person@example-ipv6-check.com>
+To: test@expressguard.local
+Subject: IPv6 test
+Date: Wed, 09 Sep 2026 10:00:00 +0530
+MIME-Version: 1.0
+Content-Type: text/plain
+
+Please review: http://[2001:db8::1]/login

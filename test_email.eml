@@ -1,0 +1,21 @@
+From: Security Team <security@paypal-example.com>
+Reply-To: support@fake-login.example.com
+Return-Path: <bounce@fake-login.example.com>
+To: test@expressguard.local
+Subject: Urgent: Verify Your Account
+Date: Wed, 09 Sep 2026 10:00:00 +0530
+MIME-Version: 1.0
+Content-Type: text/plain
+
+Dear User,
+
+Your account requires immediate verification.
+
+Please visit:
+
+https://fake-login.example.com/verify
+
+Failure to verify your account may result in suspension.
+
+Regards,
+Security Team

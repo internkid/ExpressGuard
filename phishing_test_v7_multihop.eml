@@ -1,0 +1,30 @@
+Received: from mail.secure-paypal-login.com (mail.secure-paypal-login.com [203.0.113.55])
+	by mx.expressguard.local with ESMTP id abc123
+	for <test@expressguard.local>; Wed, 09 Sep 2026 15:35:00 +0530
+Received: from relay2.suspicious-hop.net (relay2.suspicious-hop.net [198.51.100.20])
+	by mail.secure-paypal-login.com with ESMTP id def456;
+	Wed, 09 Sep 2026 14:20:00 +0530
+Received: from originhost.unknown-source.ru (originhost.unknown-source.ru [192.0.2.10])
+	by relay2.suspicious-hop.net with SMTP id ghi789;
+	Wed, 09 Sep 2026 14:15:00 +0530
+From: PayPal Security <security9999@secure-paypal-login.com>
+Reply-To: support@verify-account-login.com
+Return-Path: <bounce@fake-payment-verify.com>
+To: test@expressguard.local
+Subject: URGENT: Verify Your Account Immediately
+Date: Wed, 09 Sep 2026 13:00:00 +0530
+MIME-Version: 1.0
+Content-Type: text/plain
+
+Dear Customer,
+
+URGENT action is required. Act immediately.
+
+Your account will be suspended unless you verify your account immediately.
+Please enter your password and confirm your social security number to continue.
+
+Please visit:
+https://secure-login-verify.example.com/account
+
+Regards,
+Security Team

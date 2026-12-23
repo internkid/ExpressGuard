@@ -1,0 +1,10 @@
+From: Billing <billing@corp-invoice-desk.com>
+Reply-To: billing@corp-invoice-desk.com
+Return-Path: <bounce@corp-invoice-desk.com>
+To: test@expressguard.local
+Subject: Version constant check
+Date: Wed, 09 Sep 2026 18:15:00 +0530
+MIME-Version: 1.0
+Content-Type: text/plain
+
+Checking that ingestion still stamps the shared rule-set version.

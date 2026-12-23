@@ -1,0 +1,22 @@
+From: HR Department <hr@corp-internal-notice.com>
+Reply-To: hr@corp-internal-notice.com
+Return-Path: <bounce@corp-internal-notice.com>
+To: test@expressguard.local
+Subject: Updated policy document
+Date: Wed, 09 Sep 2026 11:00:00 +0530
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY123"
+
+--BOUNDARY123
+Content-Type: text/plain
+
+Please review the attached updated policy document and enable macros to view formatting.
+
+--BOUNDARY123
+Content-Type: application/vnd.ms-word.document.macroEnabled.12
+Content-Disposition: attachment; filename="policy_update.docm"
+Content-Transfer-Encoding: base64
+
+UEsDBAoAAAAAAA==
+
+--BOUNDARY123--

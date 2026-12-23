@@ -1,0 +1,421 @@
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Times New Roman font family
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{multicol}
+\usepackage{booktabs}
+\pgfplotsset{compat=1.18}
+
+% --- Color Definitions ---
+\definecolor{navyblue}{RGB}{30, 58, 138}    % #1E3A8A Dark Navy Blue
+\definecolor{lightnavy}{RGB}{239, 246, 255} % #EFF6FF Pale Blue Background
+\definecolor{cardbg}{RGB}{255, 255, 255}    % Clean white for metric containers
+\definecolor{borderblue}{RGB}{191, 219, 254}
+
+% --- Beamer Theme Customization ---
+\setbeamertemplate{navigation symbols}{} % Hide navigation icons
+\usefonttheme{serif} % Apply Times New Roman serif font globally
+\setbeamercolor{background canvas}{bg=lightnavy}
+\setbeamercolor{normal text}{fg=navyblue}
+\setbeamercolor{structure}{fg=navyblue}
+\setbeamercolor{title}{fg=navyblue}
+\setbeamercolor{subtitle}{fg=navyblue}
+\setbeamercolor{frametitle}{fg=navyblue}
+\setbeamercolor{item}{fg=navyblue}
+
+% --- Font Customization ---
+\setbeamerfont{title}{size=\huge, series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\LARGE, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\large, series=\normalfont}
+\setbeamerfont{body}{size=\normalsize}
+
+% Bullet style setup
+\setbeamertemplate{itemize item}{\color{navyblue}\small$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{navyblue}\small$\circ$}
+
+\begin{document}
+
+% ==========================================
+% SLIDE 1: Title Slide
+% ==========================================
+\begin{frame}
+    \vspace{2cm}
+    {\usebeamerfont{title} \color{navyblue} EXPRESS-GUARD}\\[0.2cm]
+    {\usebeamerfont{subtitle} \color{navyblue} Local Email Security \& Forensics Platform}\\[0.6cm]
+    {\large \bfseries \color{navyblue} Executive technology and assurance briefing}\\[1.5cm]
+    
+    \vfill
+    {\small \color{navyblue!80} Defensive detection \ $\bullet$ \ Explainable evidence \ $\bullet$ \ CPU-first deployment}
+\end{frame}
+
+% ==========================================
+% SLIDE 2: Executive Summary
+% ==========================================
+\begin{frame}{Executive Summary}
+    \framesubtitle{A defensible workflow from raw email to auditable evidence}
+    \vspace{0.5cm}
+    \begin{itemize}
+        \setlength{\itemsep}{12pt}
+        \item Detect phishing, BEC, authentication gaps, suspicious URLs, risky attachments, and sender-style anomalies.
+        \item Preserve forensic context through findings, timelines, ownership controls, audit events, and exports.
+        \item Operate locally on practical Intel U-series hardware with bounded CPU threads and model caching.
+    \end{itemize}
+\end{frame}
+
+% ==========================================
+% SLIDE 3: System Workflow & Execution Pipeline
+% ==========================================
+\begin{frame}{System Workflow \& Execution Pipeline}
+    \framesubtitle{From raw email input to auditable forensic evidence}
+    \vspace{0.15cm}
+    \begin{center}
+    \begin{tikzpicture}[
+        process/.style={
+            fill=cardbg,
+            draw=borderblue,
+            rounded corners=5pt,
+            thick,
+            text width=2.18cm,
+            minimum height=4.15cm,
+            inner sep=7pt,
+            align=left,
+            text=navyblue
+        },
+        arrow/.style={->, >=stealth, thick, draw=navyblue!70}
+    ]
+        \node[process] (ingest) {
+            \centering
+            {\small\bfseries STEP 1}\\[4pt]
+            {\bfseries\small Ingestion \& Batching}\\[6pt]
+            \raggedright\scriptsize
+            Upload raw \texttt{.eml} files or convert the Enron corpus with\\
+            \texttt{convert\_and\_ingest\_enron.py}.
+        };
+        \node[process, right=0.20cm of ingest] (parse) {
+            \centering
+            {\small\bfseries STEP 2}\\[4pt]
+            {\bfseries\small Parsing \& Forensics}\\[6pt]
+            \raggedright\scriptsize
+            Extract RFC 822 headers, body text, received hops, URLs, and MIME attachments.
+        };
+        \node[process, right=0.20cm of parse] (rules) {
+            \centering
+            {\small\bfseries STEP 3}\\[4pt]
+            {\bfseries\small Multi-Layer Rules}\\[6pt]
+            \raggedright\scriptsize
+            Verify SPF/DKIM/DMARC alignment; inspect URL obfuscation, active content, and double extensions.
+        };
+        \node[process, right=0.20cm of rules] (behavior) {
+            \centering
+            {\small\bfseries STEP 4}\\[4pt]
+            {\bfseries\small Behavioral AI}\\[6pt]
+            \raggedright\scriptsize
+            Generate embeddings with local \texttt{custom\_minilm\_v1}; compare against sender centroids.
+        };
+        \node[process, right=0.20cm of behavior] (evidence) {
+            \centering
+            {\small\bfseries STEP 5}\\[4pt]
+            {\bfseries\small Audit \& Evidence}\\[6pt]
+            \raggedright\scriptsize
+            Persist typed PostgreSQL records, create audit logs, and render PDF/TXT forensic reports.
+        };
+
+        \draw[arrow] (ingest.east) -- (parse.west);
+        \draw[arrow] (parse.east) -- (rules.west);
+        \draw[arrow] (rules.east) -- (behavior.west);
+        \draw[arrow] (behavior.east) -- (evidence.west);
+    \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% ==========================================
+% SLIDE 4: System Architecture & Hardware Constraints
+% ==========================================
+\begin{frame}{System Architecture \& Hardware Constraints}
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.65\textwidth}
+            \begin{itemize}
+                \setlength{\itemsep}{8pt}
+                \item \textbf{React 19, TypeScript, Vite, and Tailwind CSS} deliver the analyst interface.
+                \item \textbf{FastAPI, SQLAlchemy 2, PostgreSQL, and Alembic} provide typed APIs and durable evidence storage.
+                \item \textbf{Sentence-Transformers} runs on CPU with four PyTorch threads, 256-token input limits, and singleton model caching.
+                \item \textbf{ReportLab} produces executive PDF evidence; structured TXT supports terminal and email review.
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.32\textwidth}
+            \vspace{0.2cm}
+            % Metric Box 1
+            \begin{tikzpicture}
+                \node[fill=cardbg, draw=borderblue, rounded corners=6pt, inner sep=12pt, text width=0.85\linewidth, align=center] {
+                    {\huge \bfseries \color{navyblue} 4}\\[2pt]
+                    {\small \color{navyblue} PyTorch CPU threads}
+                };
+            \end{tikzpicture}
+            \vspace{0.4cm}
+            
+            % Metric Box 2
+            \begin{tikzpicture}
+                \node[fill=cardbg, draw=borderblue, rounded corners=6pt, inner sep=12pt, text width=0.85\linewidth, align=center] {
+                    {\huge \bfseries \color{navyblue} 256}\\[2pt]
+                    {\small \color{navyblue} Embedding token cap}
+                };
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==========================================
+% SLIDE 5: Multi-Layer Security Engine
+% ==========================================
+\begin{frame}{Multi-Layer Security Engine}
+    \vspace{0.5cm}
+    \begin{itemize}
+        \setlength{\itemsep}{10pt}
+        \item \textbf{Authentication:} SPF, DKIM, and DMARC header presence and alignment checks.
+        \item \textbf{Content and sender rules:} suspicious subjects, impersonation indicators, and behavioral deviation.
+        \item \textbf{Infrastructure intelligence:} URL obfuscation, lookalike domains, received-hop timing, and timeline reconstruction.
+        \item \textbf{Attachment forensics:} active content, double extensions, MIME metadata, hashes, and size evidence.
+    \end{itemize}
+\end{frame}
+
+% ==========================================
+% SLIDE 6: Behavioral AI Subsystem
+% ==========================================
+\begin{frame}{Behavioral AI Subsystem}
+    \framesubtitle{Stylometric matching with a locally fine-tuned MiniLM model}
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.65\textwidth}
+            \begin{itemize}
+                \setlength{\itemsep}{8pt}
+                \item Sender profiles maintain per-user centroids and update incrementally as legitimate writing evolves.
+                \item Scoring begins after eight observations; the early-confidence threshold relaxes toward 0.85.
+                \item The \texttt{custom\_minilm\_v1} artifact is loaded locally when available, with a safe base-model fallback.
+                \item Training triplets pair two messages from one sender against a message from another sender.
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.32\textwidth}
+            \vspace{0.2cm}
+            % Metric Box 1
+            \begin{tikzpicture}
+                \node[fill=cardbg, draw=borderblue, rounded corners=6pt, inner sep=12pt, text width=0.85\linewidth, align=center] {
+                    {\huge \bfseries \color{navyblue} 8}\\[2pt]
+                    {\small \color{navyblue} Minimum observations}
+                };
+            \end{tikzpicture}
+            \vspace{0.4cm}
+            
+            % Metric Box 2
+            \begin{tikzpicture}
+                \node[fill=cardbg, draw=borderblue, rounded corners=6pt, inner sep=12pt, text width=0.85\linewidth, align=center] {
+                    {\huge \bfseries \color{navyblue} 0.75}\\[2pt]
+                    {\small \color{navyblue} Base threshold}
+                };
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==========================================
+% SLIDE 7: Dataset Pipeline
+% ==========================================
+\begin{frame}{Dataset Pipeline}
+    \framesubtitle{Reproducible corpus construction and adversarial validation}
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.65\textwidth}
+            \begin{itemize}
+                \setlength{\itemsep}{8pt}
+                \item \texttt{convert\_and\_ingest\_enron.py} converts the root \texttt{emails.csv} message column into bounded EML batches.
+                \item Every EML is parsed into headers, body text, URLs, attachments, received hops, findings, and analysis records.
+                \item Synthetic fixtures exercise BEC language, authentication gaps, obfuscation, macros, IPv6, timestamps, and multihop headers.
+                \item User-scoped SHA-256 deduplication prevents duplicate uploads from double-counting behavioral observations.
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.32\textwidth}
+            \vspace{0.2cm}
+            % Metric Box 1
+            \begin{tikzpicture}
+                \node[fill=cardbg, draw=borderblue, rounded corners=6pt, inner sep=12pt, text width=0.85\linewidth, align=center] {
+                    {\huge \bfseries \color{navyblue} 525}\\[2pt]
+                    {\small \color{navyblue} Analyses in live DB}
+                };
+            \end{tikzpicture}
+            \vspace{0.4cm}
+            
+            % Metric Box 2
+            \begin{tikzpicture}
+                \node[fill=cardbg, draw=borderblue, rounded corners=6pt, inner sep=12pt, text width=0.85\linewidth, align=center] {
+                    {\huge \bfseries \color{navyblue} 4}\\[2pt]
+                    {\small \color{navyblue} Sender profiles}
+                };
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==========================================
+% SLIDE 8: Results & Discussion (Loss Chart)
+% ==========================================
+\begin{frame}{Results \& Discussion}
+    \framesubtitle{Fine-tuning metrics and loss trajectory}
+    \vspace{-0.2cm}
+    
+    \begin{columns}[c]
+        \begin{column}{0.62\textwidth}
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=\textwidth,
+                    height=0.55\textwidth,
+                    title={\bfseries\color{navyblue} Fine-tuning loss trajectory},
+                    xlabel={Training step},
+                    ylabel={Loss},
+                    xmin=5, xmax=95,
+                    ymin=2.7, ymax=5.3,
+                    xtick={10,20,30,40,50,60,70,80,90},
+                    grid=both,
+                    grid style={line width=.1pt, draw=navyblue!20},
+                    major grid style={line width=.2pt, draw=navyblue!30},
+                    axis line style={draw=navyblue},
+                    tick label style={color=navyblue, font=\footnotesize},
+                    label style={color=navyblue, font=\footnotesize},
+                    title style={color=navyblue, font=\small}
+                ]
+                \addplot[
+                    color=navyblue,
+                    mark=*,
+                    mark size=2.5pt,
+                    line width=2pt
+                ] coordinates {
+                    (10,5.11)
+                    (20,4.41)
+                    (30,4.47)
+                    (40,3.43)
+                    (50,3.47)
+                    (60,3.58)
+                    (70,2.98)
+                    (80,3.20)
+                    (90,3.02)
+                };
+                \end{axis}
+            \end{tikzpicture}
+        \end{column}
+        
+        \begin{column}{0.36\textwidth}
+            {\small
+            \textbf{Observed checkpoints:} 9\\[4pt]
+            \textbf{Initial loss:} 5.11\\[4pt]
+            \textbf{Final logged loss:} 3.02\\[8pt]
+            \textbf{Interpretation:} Optimization reduced the stylometric training objective while preserving a CPU-first deployment path.\\[10pt]
+            \color{navyblue}\textbf{Local artifact:} \texttt{custom\_minilm\_v1}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==========================================
+% SLIDE 9: Results & Discussion (Distribution)
+% ==========================================
+\begin{frame}{Results \& Discussion}
+    \framesubtitle{Anomaly detection performance and similarity distribution}
+    \vspace{-0.2cm}
+    
+    \begin{columns}[c]
+        \begin{column}{0.62\textwidth}
+            \begin{tikzpicture}
+                \begin{axis}[
+                    ybar interval,
+                    width=\textwidth,
+                    height=0.55\textwidth,
+                    title={\bfseries\color{navyblue} Behavioral cosine similarity distribution},
+                    xlabel={Cosine similarity},
+                    ylabel={Observed findings},
+                    xmin=0.05, xmax=0.85,
+                    ymin=0, ymax=140,
+                    xtick={0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8},
+                    grid=both,
+                    grid style={line width=.1pt, draw=navyblue!20},
+                    major grid style={line width=.2pt, draw=navyblue!30},
+                    axis line style={draw=navyblue},
+                    tick label style={color=navyblue, font=\footnotesize},
+                    label style={color=navyblue, font=\footnotesize},
+                    title style={color=navyblue, font=\small}
+                ]
+                \addplot[fill=navyblue!85, draw=white, line width=0.8pt] coordinates {
+                    (0.05, 3)
+                    (0.15, 12)
+                    (0.25, 31)
+                    (0.35, 65)
+                    (0.45, 115)
+                    (0.55, 130)
+                    (0.65, 101)
+                    (0.75, 24)
+                    (0.85, 0)
+                };
+                \draw[dashed, line width=1.5pt, color=navyblue!70] (axis cs:0.825,0) -- (axis cs:0.825,140);
+                \end{axis}
+            \end{tikzpicture}
+        \end{column}
+        
+        \begin{column}{0.36\textwidth}
+            {\tiny
+            \textbf{Observed risk bands:} High=3, Critical=9, Medium=5, Guarded=201, Low=307\\[6pt]
+            \textbf{Top finding codes:}\\[2pt]
+            \texttt{AUTH\_HEADERS\_MISSING}: 517\\[1pt]
+            \texttt{BEHAVIORAL\_DEVIATION}: 489\\[1pt]
+            \texttt{SUSPICIOUS\_SUBJECT}: 24\\[1pt]
+            \texttt{REPLY\_TO\_DOMAIN\_MISMATCH}: 12\\[1pt]
+            \texttt{SUSPICIOUS\_URL}: 11\\[6pt]
+            \color{navyblue!80} The dashed line marks the early-confidence threshold near 0.825.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==========================================
+% SLIDE 10: Security Hardening & Isolation
+% ==========================================
+\begin{frame}{Security Hardening \& Isolation}
+    \vspace{0.5cm}
+    \begin{itemize}
+        \setlength{\itemsep}{12pt}
+        \item \textbf{Safe rule execution} records failures as AuditEvent entries instead of aborting ingestion.
+        \item \textbf{Behavioral model exceptions} are isolated so an analysis remains available even when embeddings fail.
+        \item \textbf{Analysis, finding, report, and sender-profile access} is user-scoped.
+        \item \textbf{Rate limiting, sanitized logs, JWT authentication, ownership checks,} and strict report responses reduce operational risk.
+    \end{itemize}
+\end{frame}
+
+% ==========================================
+% SLIDE 11: Conclusion & Future Enhancements
+% ==========================================
+\begin{frame}{Conclusion \& Future Enhancements}
+    \vspace{0.3cm}
+    \begin{itemize}
+        \setlength{\itemsep}{8pt}
+        \item Express-Guard combines layered email forensics with explainable sender-behavior analytics.
+        \item The platform is deployable on constrained CPU hardware without sacrificing evidence quality or auditability.
+        \item \textbf{Next:} expand labeled sender corpora, add calibration and drift dashboards, and benchmark detection across more mailbox populations.
+        \item \textbf{Next:} formalize migration validation, continuous regression fixtures, and analyst feedback loops for rule tuning.
+    \end{itemize}
+    
+    \vfill
+    \begin{center}
+        {\large \bfseries \color{navyblue} Defensive by design. Evidence first.}
+    \end{center}
+\end{frame}
+
+\end{document}
+```
+
+The presentation background canvas is now set to pale blue (`#EFF6FF`), while the metric card containers are set to crisp white to ensure contrast and readability across all slides. Feel free to let me know if you would like to make any further adjustments!

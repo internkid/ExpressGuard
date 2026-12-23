@@ -1,0 +1,38 @@
+From: "PayPal Security Alert" <service@paypal-update-alert.com>
+To: target.user@expressguard.local
+Subject: URGENT: Immediate Action Required - Account Suspended
+Date: Thu, 01 Oct 2026 00:15:00 +0000
+Message-ID: <20261001001500.12345.qmail@paypal-update-alert.com>
+Authentication-Results: mx.expressguard.local;
+ spf=softfail (google.com: domain of transition service@paypal-update-alert.com softfails IP);
+ dkim=fail;
+ dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_NextPart_000_001D_01D9B500.A1B2C3D4"
+
+------=_NextPart_000_001D_01D9B500.A1B2C3D4
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Customer,
+
+We detected unusual activity on your account. Your account has been temporarily restricted.
+
+You must verify your identity immediately within 24 hours to prevent permanent account suspension.
+Please click the link below to enter your password and confirm your identity:
+
+http://www.paypal-secure-login.tk/verify-account
+
+If you do not act immediately, your access will be permanently revoked.
+
+Thank you,
+PayPal Security Team
+
+------=_NextPart_000_001D_01D9B500.A1B2C3D4
+Content-Type: application/octet-stream; name="account_statement.pdf.exe"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="account_statement.pdf.exe"
+
+TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAA
+------=_NextPart_000_001D_01D9B500.A1B2C3D4--

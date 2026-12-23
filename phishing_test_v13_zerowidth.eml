@@ -1,0 +1,22 @@
+From: Delivery Notice <notify@parcel-tracking-service.com>
+Reply-To: notify@parcel-tracking-service.com
+Return-Path: <bounce@parcel-tracking-service.com>
+To: test@expressguard.local
+Subject: Second delivery attempt
+Date: Wed, 09 Sep 2026 12:30:00 +0530
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY789"
+
+--BOUNDARY789
+Content-Type: text/plain
+
+Second attempt attached.
+
+--BOUNDARY789
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="invoice.exe​"
+Content-Transfer-Encoding: base64
+
+UEsDBAoAAAAAAA==
+
+--BOUNDARY789--

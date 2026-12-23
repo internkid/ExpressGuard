@@ -1,0 +1,26 @@
+From: security@example.com
+Reply-To: attacker@example.net
+Return-Path: bounce@example.com
+To: victim@example.org
+Subject: Urgent Security Verification
+Date: Wed, 2 Sep 2026 09:00:00 +0530
+Message-ID: <test-001@example.com>
+Received: from mail.example.com (mail.example.com [192.0.2.10])
+    by mx.example.org with ESMTP id ABC123;
+    Wed, 2 Sep 2026 09:00:00 +0530
+Received: from sender.example.net (sender.example.net [198.51.100.20])
+    by mail.example.com with ESMTP;
+    Wed, 2 Sep 2026 08:59:40 +0530
+Content-Type: text/plain; charset="utf-8"
+
+Hello,
+
+Your account requires immediate verification.
+
+Please visit:
+https://example.com/login
+
+You may also contact security@example.com.
+
+Regards,
+Security Team

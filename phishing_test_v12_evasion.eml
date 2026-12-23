@@ -1,0 +1,22 @@
+From: Delivery Notice <notify@parcel-tracking-service.com>
+Reply-To: notify@parcel-tracking-service.com
+Return-Path: <bounce@parcel-tracking-service.com>
+To: test@expressguard.local
+Subject: Package delivery failed
+Date: Wed, 09 Sep 2026 12:00:00 +0530
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY456"
+
+--BOUNDARY456
+Content-Type: text/plain
+
+Your package could not be delivered. See attached tracking details.
+
+--BOUNDARY456
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="tracking_details.exe "
+Content-Transfer-Encoding: base64
+
+UEsDBAoAAAAAAA==
+
+--BOUNDARY456--

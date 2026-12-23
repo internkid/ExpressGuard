@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: express-guard-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: express_guard
+      POSTGRES_USER: express_guard
+      POSTGRES_PASSWORD: express_guard_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
