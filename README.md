@@ -161,4 +161,4 @@ npm run dev
 
 ## Documentation
 
-See [Architecture and Implementation Details](docs/ARCHITECTURE.md) for the data model, parsing limits, behavioral analysis, and migration history.
+See [Architecture and Implementation Details](ARCHITECTURE.md) for the data model, parsing limits, behavioral analysis, and migration history.
